@@ -4,8 +4,8 @@ import org.jooq.meta.jaxb.SyntheticPrimaryKeyType
 
 plugins {
     id("java-library")
-    id("com.github.johnrengelman.shadow") version "8.1.1"
-    id("com.revolut.jooq-docker") version "0.3.12"
+    id("com.gradleup.shadow") version "9.6.1"
+    id("com.revolut.jooq-docker") version "0.3.14"
 }
 
 repositories {
@@ -14,7 +14,7 @@ repositories {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25))
         vendor.set(JvmVendorSpec.ADOPTIUM)
     }
 }
@@ -39,8 +39,7 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     testImplementation(libs.org.postgresql.driver)
-    testImplementation("org.testcontainers:testcontainers:1.20.1")
-    testImplementation("org.testcontainers:postgresql:1.20.1")
+    testImplementation("org.testcontainers:testcontainers-postgresql:2.0.5")
 }
 
 tasks {
