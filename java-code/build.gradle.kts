@@ -2,7 +2,7 @@ import org.jooq.meta.jaxb.ForcedType
 
 plugins {
     `java-library`
-    id("com.revolut.jooq-docker") version ("0.3.12")
+    id("com.revolut.jooq-docker") version ("0.3.14")
 }
 
 repositories {
@@ -21,7 +21,7 @@ dependencies {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(17))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 
@@ -30,7 +30,7 @@ testing {
         val test by getting(JvmTestSuite::class) {
             useJUnitJupiter()
             dependencies {
-                implementation("org.testcontainers:postgresql:1.20.1")
+                implementation("org.testcontainers:testcontainers-postgresql:2.0.5")
                 implementation("org.postgresql:postgresql:42.7.4")
                 implementation("org.flywaydb:flyway-core:10.17.1")
                 implementation("org.flywaydb:flyway-database-postgresql:10.17.1")
