@@ -34,6 +34,23 @@ func main() {
 	fmt.Println(canConstruct(third.ransomeNote, third.magazine), " should be: ", third.output)
 }
 
-func canConstruct(ransomeNote string, magazine string) bool {
+func canConstruct(ransomNote string, magazine string) bool {
+	magazineLetters := make(map[rune]int)
+
+	for _, r := range magazine {
+		if _, ok := magazineLetters[r]; ok {
+			magazineLetters[r] += 1
+		} else {
+			magazineLetters[r] = 1
+		}
+	}
+
+	for _, r := range ransomNote {
+		val, _ := magazineLetters[r]
+		if val == 0 {
+			return false
+		}
+		magazineLetters[r] -= 1
+	}
 	return true
 }
